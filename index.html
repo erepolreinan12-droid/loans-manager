@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loan Manager — Company Financial Management</title>
+<style>
+:root{font-family:Inter,system-ui,-apple-system,Segoe UI,sans-serif;color:#202735;background:#f4f6fa;--ink:#202735;--muted:#718096;--line:#e5e9f0;--card:#fff;--accent:#3157d5;--soft:#edf1ff;--green:#16845b;--red:#c84b55}
+*{box-sizing:border-box}body{margin:0}button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1250px;margin:auto;padding:26px 22px 50px}.top{display:flex;justify-content:space-between;align-items:center;gap:15px;margin-bottom:25px}.brand{display:flex;align-items:center;gap:12px}.logo{width:43px;height:43px;border-radius:13px;background:var(--soft);color:var(--accent);display:grid;place-items:center;font-size:23px;font-weight:800}.brand h1{font-size:19px;margin:0}.brand p,.muted{color:var(--muted);font-size:12px;margin:4px 0 0}.nav{display:flex;gap:5px;overflow-x:auto;border-bottom:1px solid var(--line);padding-bottom:10px;margin-bottom:24px}.nav button,.btn{border:1px solid var(--line);background:white;color:var(--ink);border-radius:9px;padding:10px 14px;font-size:13px;font-weight:650;white-space:nowrap}.nav button.active,.btn.primary{background:var(--accent);border-color:var(--accent);color:white}.filtertabs{display:flex;gap:7px;flex-wrap:wrap;margin:0 0 13px}.filtertabs button{border:1px solid var(--line);border-radius:8px;background:#fff;padding:8px 12px;font-size:12px;font-weight:700;color:var(--muted)}.filtertabs button.active{background:var(--soft);border-color:var(--accent);color:var(--accent)}.btn.danger{color:var(--red)}section[hidden]{display:none}.heading{margin-bottom:17px}.heading h2{font-size:22px;margin:0}.heading p{color:var(--muted);font-size:13px;margin:5px 0}.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px;margin-bottom:15px}.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 2px 8px #18233a08}.statlabel{font-size:12px;color:var(--muted);margin-bottom:9px}.stat{font-size:clamp(21px,3vw,29px);font-weight:780;letter-spacing:-.8px;overflow-wrap:anywhere}.green{color:var(--green)}.red{color:var(--red)}.pill{font-size:10px;font-weight:750;border-radius:30px;padding:5px 9px;background:#f0f2f6;color:#647084}.pill.paid{background:#e6f6ee;color:var(--green)}.row{display:flex;justify-content:space-between;align-items:center;gap:12px}.metric{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:13px}.metric:last-child{border:0}.metric span{color:var(--muted)}.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:15px}.fieldgroup label{display:block;font-size:12px;font-weight:700;margin-bottom:7px}.field{width:100%;border:1px solid #dce2eb;background:#fff;border-radius:9px;padding:12px;color:var(--ink);outline:none}.field:focus{border-color:var(--accent);box-shadow:0 0 0 3px #3157d51a}.span2{grid-column:span 2}.preview{background:#f5f7fb;padding:14px;border-radius:10px}.tablewrap{overflow-x:auto}table{border-collapse:collapse;width:100%;min-width:790px;font-size:12px}th{text-align:left;color:var(--muted);font-size:10px;letter-spacing:.04em;padding:13px 10px;border-bottom:1px solid var(--line)}td{padding:14px 10px;border-bottom:1px solid var(--line);white-space:nowrap}tbody tr:last-child td{border-bottom:0}tr.overdue-row td{background:#fff0f0;color:#8f2833}tr.complete-row td{background:#eaf8f0;color:#176b46}tr.complete-row td:first-child{border-left:4px solid #26a269}tr.complete-row .linkname{color:#167449}tr.complete-row .pill{background:#d5f2e2;color:#176b46}tr.overdue-row td:first-child{border-left:4px solid #d34b55}tr.overdue-row .linkname{color:#b42332}tr.overdue-row .pill{background:#ffe0e2;color:#a51f2b}.linkname{border:0;background:none;padding:0;color:var(--accent);font-weight:700;text-decoration:underline;text-underline-offset:3px}.empty{text-align:center;color:var(--muted);padding:28px 10px;font-size:13px}.search{max-width:360px;margin-bottom:14px}.modalback{position:fixed;inset:0;background:#111827a8;backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:16px;z-index:10}.modal{width:min(520px,100%);aspect-ratio:1/1;max-height:90vh;overflow:auto;background:white;border-radius:17px;padding:21px;box-shadow:0 20px 70px #0005}.modal .metric{font-size:12px}.historylist{max-height:180px;overflow:auto}
+.analytics-modal{width:min(620px,92vw);aspect-ratio:1/1;max-height:92vh;overflow:auto}
+.analytics-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:12px 0}
+.analytics-tile{background:#f5f7fb;border:1px solid var(--line);border-radius:10px;padding:11px}
+.analytics-tile span{display:block;color:var(--muted);font-size:11px;margin-bottom:5px}
+.analytics-tile b{font-size:17px;overflow-wrap:anywhere}
+.chart-wrap{background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:12px;margin-top:12px}
+.chart-bars{height:150px;display:flex;align-items:flex-end;gap:8px;border-bottom:1px solid #cfd6e2;padding:8px 3px 0}
+.chart-bar-col{flex:1;min-width:0;height:100%;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:5px}
+.chart-bar{width:min(28px,75%);min-height:2px;background:var(--accent);border-radius:5px 5px 0 0}
+.chart-bar-label{font-size:9px;color:var(--muted);white-space:nowrap}
+.schedule-controls{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0}
+.schedule-list{max-height:48vh;overflow:auto}
+.schedule-row{border:1px solid var(--line);border-radius:10px;padding:10px;margin:8px 0}
+.schedule-row .metric{font-size:11px}
+@media(max-width:700px){.analytics-modal{aspect-ratio:auto;min-height:400px}.analytics-grid{grid-template-columns:1fr 1fr}.schedule-controls{grid-template-columns:1fr}}
+.uploadbox{border:2px dashed #cbd4e2;border-radius:11px;padding:16px;text-align:center;background:#fafbfe;cursor:pointer;transition:.15s}.uploadbox.drag{border-color:var(--accent);background:var(--soft)}.uploadbox input{display:none}.filelist{display:grid;gap:6px;margin-top:9px}.fileitem{display:flex;align-items:center;justify-content:space-between;gap:8px;background:#f3f5f9;padding:8px 10px;border-radius:8px;font-size:12px}.fileitem span{overflow-wrap:anywhere}.fileitem button{border:0;background:none;color:var(--red);font-weight:700}.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:30px}@media(max-width:700px){.app{padding:17px 13px 35px}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.formgrid{grid-template-columns:1fr}.span2{grid-column:span 1}.modal{aspect-ratio:auto;min-height:400px}.top{align-items:flex-start}.nav button{padding:9px 10px;font-size:12px}}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><div class="logo">₱</div><div><h1>Loan Manager</h1><p>Company Financial Management</p></div></div><div class="muted" id="today"></div></header>
+<nav class="nav">
+<button class="active" data-tab="dashboard">▦ Dashboard</button><button data-tab="register">＋ Register Borrower</button><button data-tab="borrowers">♙ Borrowers</button><button data-tab="payment">₱ Payments</button><button data-tab="funds">▤ Company Funds</button><button data-tab="calculator">🧮 Calculator</button>
+</nav>
+<div class="card" style="display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:-9px 0 20px;padding:12px">
+  <strong style="font-size:12px;margin-right:auto">Data Backup &amp; Controls</strong>
+  <div class="export-menu-wrap" style="position:relative">
+    <button class="btn" id="export-menu-trigger" type="button" aria-haspopup="true" aria-expanded="false">Export ▾</button>
+    <div id="export-menu" class="card" hidden style="position:absolute;right:0;top:calc(100% + 7px);z-index:5;min-width:190px;padding:7px;box-shadow:0 10px 30px #18233a20">
+      <button class="btn export-choice" id="export-all" type="button" style="display:block;width:100%;text-align:left;margin:2px 0">Export All Data</button>
+      <button class="btn export-choice" id="export-excel" type="button" style="display:block;width:100%;text-align:left;margin:2px 0">Export Excel (.xls)</button>
+      <button class="btn export-choice" id="export-history" type="button" style="display:block;width:100%;text-align:left;margin:2px 0">Export History</button>
+    </div>
+  </div>
+  <button class="btn" id="import-trigger">Import Backup</button>
+  <input type="file" id="import-file" accept=".json,application/json" hidden>
+  <button class="btn danger" id="reset-all">Reset All Data</button>
+</div>
+<section id="dashboard">
+<div class="row" style="margin-bottom:15px"><div class="heading" style="margin:0"><h2>Company Overview</h2><p>Your current financial position at a glance.</p></div><button class="btn danger" id="reset-dashboard" type="button">Reset All Data</button></div>
+<div class="stats">
+<div class="card"><div class="statlabel">Remaining Funds</div><div class="stat" id="d-cash">₱0</div><p class="muted">Available cash</p></div>
+<div class="card"><div class="statlabel">Active Borrowers</div><div class="stat" id="d-count">0</div><p class="muted">Registered borrowers</p></div>
+<div class="card"><div class="statlabel">Outstanding Loans</div><div class="stat" id="d-outstanding">₱0</div><p class="muted">Unpaid balances</p></div>
+<div class="card"><div class="statlabel">Interest Collected</div><div class="stat green" id="d-profit">₱0</div><p class="muted">Realized interest income</p></div>
+</div>
+<div class="card" style="margin-bottom:15px"><div class="row"><b>Company Financial Summary</b><span class="pill" id="profit-badge">Break-even</span></div>
+<div class="metric"><span>Starting Capital</span><b id="d-start">₱0</b></div><div class="metric"><span>Total Money Released</span><b id="d-released">₱0</b></div><div class="metric"><span>Total Payments Received</span><b id="d-received">₱0</b></div><div class="metric"><span>Unpaid Principal</span><b id="d-principal">₱0</b></div><div class="metric"><span>Company Profit / Loss</span><b id="d-result">₱0</b></div><p class="muted">Profit is based on interest actually collected, not projected interest. Remaining funds = starting capital − loans released + payments received.</p></div>
+<div class="card" style="margin-bottom:15px"><div class="row"><div><b>Advanced Dashboard Analytics</b><p class="muted">Income, expenses, collections, overdue loans, and lending performance.</p></div><button class="btn primary" type="button" id="analytics-view-more">View More</button></div></div>
+<div class="card" style="margin-bottom:15px"><div class="row"><div><b>Payment Schedule</b><p class="muted">Generate due dates and track upcoming or missed installments.</p></div><button class="btn" type="button" id="open-schedule">View Schedule</button></div></div>
+<div class="card"><div class="row"><b>Recent Transactions</b><button class="btn" type="button" id="see-all-history">See more</button></div><div id="recent"></div></div>
+</section>
+<section id="register" hidden>
+<div class="heading"><h2>Register Borrower</h2><p>Enter borrower information to create a new loan record.</p></div>
+<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn danger" id="reset-register" type="button">Reset Form</button></div>
+<div class="card"><form id="borrow-form" class="formgrid">
+<div class="fieldgroup span2"><label>Full Name *</label><input class="field" id="b-name" required placeholder="Enter borrower's full name"></div>
+<div class="fieldgroup span2"><label>Address *</label><input class="field" id="b-address" required placeholder="Complete residential address"></div>
+<div class="fieldgroup span2"><label>Signed Agreement Letter</label><label class="uploadbox" id="agreement-drop" for="b-agreement"><strong>＋ Upload / drag photos or files</strong><div class="muted">Borrower's signed agreement letter · Images or PDF · Max 1.5 MB per file</div><input type="file" id="b-agreement" accept="image/*,.pdf" multiple></label><div class="filelist" id="agreement-list"></div></div>
+<div class="fieldgroup span2"><label>Borrower's ID</label><label class="uploadbox" id="id-drop" for="b-id"><strong>＋ Upload / drag photos or files</strong><div class="muted">Borrower's valid ID · Images or PDF · Max 1.5 MB per file</div><input type="file" id="b-id" accept="image/*,.pdf" multiple></label><div class="filelist" id="id-list"></div></div>
+<div class="fieldgroup"><label>Date Borrowed *</label><input class="field" type="date" id="b-date" required></div>
+<div class="fieldgroup"><label>Due Date (Automatic)</label><input class="field" id="b-due" readonly></div>
+<div class="fieldgroup"><label>Amount Borrowed (₱) *</label><input class="field" id="b-amount" type="number" min="1" step="1" required placeholder="e.g. 5000"></div>
+<div class="fieldgroup"><label>Interest Rate</label><input class="field" value="20%" readonly></div>
+<div class="span2 preview"><div class="metric"><span>Interest Amount</span><b id="b-interest">₱0</b></div><div class="row"><b>Total Amount to Settle</b><strong id="b-total" style="font-size:21px">₱0</strong></div><p class="muted">20% flat interest added to the original loan amount.</p></div>
+<div class="span2 row" style="justify-content:flex-end"><button type="reset" class="btn" id="b-reset">Reset</button><button type="submit" class="btn primary">Save Borrower</button></div>
+</form></div>
+</section>
+<section id="borrowers" hidden>
+<div class="heading"><h2>Borrowers List</h2><p>Click a borrower's name to see their complete transaction history.</p></div>
+<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn danger" id="reset-borrowers" type="button">Reset Borrowers Tab</button></div>
+<div class="card"><div class="filtertabs" id="borrower-filters"><button type="button" class="active" data-filter="all">All</button><button type="button" data-filter="unsettled">Unsettled payment</button><button type="button" data-filter="complete">Complete payment</button></div><div class="row" style="margin-bottom:12px;align-items:center;flex-wrap:wrap"><input class="field search" id="search-borrowers" placeholder="Search borrower name..." style="margin-bottom:0"><div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap"><label for="borrower-sort" style="font-size:12px;font-weight:700;white-space:nowrap">Sort by</label><select class="field" id="borrower-sort" style="width:auto;min-width:205px"><option value="due-asc">Due date (earliest to latest) — Default</option><option value="name-asc">Borrower's name (A–Z)</option><option value="name-desc">Borrower's name (Z–A)</option><option value="amount-desc">Amount borrowed (highest to lowest)</option><option value="amount-asc">Amount borrowed (lowest to highest)</option></select><span class="pill" id="borrower-count">0 Records</span></div></div><div class="tablewrap"><table><thead><tr><th>NAME</th><th>DATE BORROWED</th><th>DUE DATE</th><th>AMOUNT BORROWED</th><th>AMOUNT TO PAY</th><th>STATUS</th><th>REMOVE</th></tr></thead><tbody id="borrower-rows"></tbody></table></div><div id="borrower-empty" class="empty">No borrowers registered yet.</div></div>
+</section>
+<section id="payment" hidden>
+<div class="heading"><h2>Record Payment</h2><p>Record a payment and automatically update the borrower's balance.</p></div>
+<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn danger" id="reset-payment-form" type="button">Reset Payment Form</button><button class="btn danger" id="reset-payments" type="button">Reset Payment Records</button></div>
+<div class="card"><form id="pay-form" class="formgrid">
+<div class="fieldgroup span2"><label>Borrower's Full Name *</label><select id="p-name" class="field" required><option value="">Select registered borrower</option></select></div>
+<div class="span2 preview" id="p-info"><span class="muted">Select a borrower to view their current balance.</span></div>
+<div class="fieldgroup span2"><label>Amount Paid (₱) *</label><input class="field" type="number" id="p-amount" min="1" step="1" required placeholder="Enter payment amount"></div>
+<div class="span2" style="text-align:right"><button class="btn primary" type="submit">Save Payment</button></div>
+</form></div>
+</section>
+<section id="funds" hidden>
+<div class="heading"><h2>Company Funds</h2><p>Manage your company's starting capital and cash position.</p></div>
+<div class="row" style="justify-content:flex-end;margin-bottom:10px"><button class="btn danger" id="reset-funds" type="button">Reset Funds Tab</button></div>
+<div class="card" style="margin-bottom:15px"><form id="fund-form"><div class="fieldgroup"><label>Starting Money / Capital (₱)</label><input id="f-start" class="field" type="number" min="0" step="1" required placeholder="Enter starting capital"></div><button class="btn primary" style="margin-top:12px">Update Starting Money</button></form></div>
+<div class="stats" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr))"><div class="card"><div class="statlabel">Starting Capital</div><div class="stat" id="f-capital">₱0</div></div><div class="card"><div class="statlabel">Total Replenishments</div><div class="stat green" id="f-replenished">₱0</div></div><div class="card"><div class="statlabel">Money Released</div><div class="stat" id="f-released">₱0</div></div><div class="card"><div class="statlabel">Payments Received</div><div class="stat" id="f-received">₱0</div></div><div class="card"><div class="statlabel">Available Cash</div><div class="stat" id="f-cash">₱0</div></div></div>
+<div class="card" style="margin-bottom:15px"><h3 style="font-size:15px;margin:0 0 12px">Replenish Company Funds</h3><p class="muted" style="margin:0 0 13px">Add additional money to your available company cash. This is recorded separately from borrower payments.</p><form id="replenish-form" class="formgrid"><div class="fieldgroup"><label>Replenishment Amount (₱) *</label><input class="field" id="r-amount" type="number" min="1" step="1" required placeholder="Enter amount"></div><div class="fieldgroup"><label>Date *</label><input class="field" id="r-date" type="date" required></div><div class="fieldgroup span2"><label>Notes (Optional)</label><input class="field" id="r-notes" maxlength="200" placeholder="e.g. Additional owner capital"></div><div class="span2" style="text-align:right"><button class="btn primary" type="submit">＋ Add Replenishment</button></div></form></div>
+<div class="card"><b>Company Performance</b><div id="f-performance" style="margin-top:12px;font-size:14px">Your company is currently at break-even.</div><p class="muted">Performance is based on collected interest. Cash balance is separate and includes all released and received money.</p></div>
+</section>
+<section id="calculator" hidden>
+<div class="heading"><h2>Loan Calculator</h2><p>Calculate the amount to settle, including the 20% interest.</p></div>
+<div class="card"><div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn primary" id="open-calculator">Open Calculator Pop-up</button></div><p class="muted">Use the pop-up calculator to enter an amount and see the full computation.</p></div>
+</section>
+<div class="footer">Loan Manager · Records are stored locally in this browser.</div>
+<div id="modal-root"></div>
+</div>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),key='loan_manager_ph_v1';
+const fresh=()=>({starting:0,borrowers:[],transactions:[]});
+let data;try{data=JSON.parse(localStorage.getItem(key))||fresh()}catch(e){data=fresh()}
+if(!Array.isArray(data.borrowers)||!Array.isArray(data.transactions))data=fresh();
+const money=n=>'₱'+Number(n||0).toLocaleString('en-PH',{maximumFractionDigits:2});
+const num=n=>Number(n)||0;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const dateFmt=s=>s?new Date(s+'T00:00:00').toLocaleDateString('en-PH',{year:'numeric',month:'short',day:'numeric'}):'—';
+const today=()=>{let d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const plusWeek=s=>{if(!s)return '';let d=new Date(s+'T00:00:00');d.setDate(d.getDate()+7);return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+const save=()=>localStorage.setItem(key,JSON.stringify(data));
+const borrowers=()=>data.borrowers;
+const paid=b=>b.payments.reduce((s,p)=>s+p.amount,0);
+const balance=b=>Math.max(0,b.total-paid(b));
+const interestEarned=b=>Math.min(b.interest,paid(b)*b.interest/b.total);
+function totals(){let released=borrowers().reduce((s,b)=>s+b.principal,0),received=borrowers().reduce((s,b)=>s+paid(b),0),interest=borrowers().reduce((s,b)=>s+interestEarned(b),0);let replenished=data.transactions.filter(x=>x.type==='Replenishment').reduce((s,x)=>s+num(x.amount),0);return{released,received,replenished,interest,outstanding:borrowers().reduce((s,b)=>s+balance(b),0),principal:borrowers().reduce((s,b)=>s+Math.max(0,b.principal-paid(b)*b.principal/b.total),0),cash:data.starting-released+received+replenished}}
+function switchTab(t){document.querySelectorAll('[data-tab]').forEach(x=>x.classList.toggle('active',x.dataset.tab===t));document.querySelectorAll('section').forEach(x=>x.hidden=x.id!==t);if(t==='borrowers')renderBorrowers();if(t==='payment')renderPayment();if(t==='funds')renderFunds()}
+document.querySelectorAll('[data-tab]').forEach(x=>x.addEventListener('click',()=>switchTab(x.dataset.tab)));
+$('today').textContent=new Date().toLocaleDateString('en-PH',{weekday:'short',year:'numeric',month:'short',day:'numeric'});
+let pendingAgreement=[],pendingIds=[];
+const MAX_FILE=1.5*1024*1024;
+function readFile(file){return new Promise((resolve,reject)=>{if(file.size>MAX_FILE)return reject(new Error(file.name+' is larger than 1.5 MB.'));if(!(file.type.startsWith('image/')||file.type==='application/pdf'))return reject(new Error('Only image files and PDFs are accepted.'));let r=new FileReader();r.onload=()=>resolve({name:file.name,type:file.type,size:file.size,data:r.result});r.onerror=()=>reject(new Error('Could not read '+file.name));r.readAsDataURL(file)})}
+function showPending(kind){let arr=kind==='agreement'?pendingAgreement:pendingIds;let target=$(kind==='agreement'?'agreement-list':'id-list');target.innerHTML=arr.map((f,i)=>`<div class="fileitem"><span>📎 ${esc(f.name)} <small class="muted">(${(f.size/1024).toFixed(0)} KB)</small></span><button type="button" data-file-remove="${kind}:${i}" aria-label="Remove file">✕</button></div>`).join('');target.querySelectorAll('[data-file-remove]').forEach(btn=>btn.addEventListener('click',()=>{let [k,n]=btn.dataset.fileRemove.split(':');(k==='agreement'?pendingAgreement:pendingIds).splice(Number(n),1);showPending(k)}))}
+async function addFiles(files,kind){let target=kind==='agreement'?'b-agreement':'b-id',arr=kind==='agreement'?pendingAgreement:pendingIds;for(const file of files){try{arr.push(await readFile(file))}catch(err){alert(err.message)}}$(target).value='';showPending(kind)}
+[['agreement','b-agreement','agreement-drop'],['id','b-id','id-drop']].forEach(([kind,input,drop])=>{ $(input).addEventListener('change',e=>addFiles([...e.target.files],kind));let zone=$(drop);['dragenter','dragover'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.add('drag')}));['dragleave','drop'].forEach(ev=>zone.addEventListener(ev,e=>{e.preventDefault();zone.classList.remove('drag')}));zone.addEventListener('drop',e=>addFiles([...e.dataTransfer.files],kind))});
+function resetPendingFiles(){pendingAgreement=[];pendingIds=[];showPending('agreement');showPending('id')}
+function render(){let t=totals();$('d-cash').textContent=money(t.cash);$('d-count').textContent=borrowers().length;$('d-outstanding').textContent=money(t.outstanding);$('d-profit').textContent=money(t.interest);$('d-start').textContent=money(data.starting);$('d-released').textContent=money(t.released);$('d-received').textContent=money(t.received);$('d-principal').textContent=money(t.principal);$('d-result').textContent=money(t.interest);$('profit-badge').textContent=t.interest>0?'Profitable':'Break-even';$('recent').innerHTML=data.transactions.slice().reverse().slice(0,15).map(x=>`<div class="metric"><div><b>${esc(x.name)}</b><div class="muted">${esc(x.type)} · ${dateFmt(x.date)}</div></div><b class="${x.type==='Payment'?'green':''}">${x.type==='Payment'?'+':'−'}${money(x.amount)}</b></div>`).join('')||'<div class="empty">No transactions recorded yet.</div>';renderBorrowers();renderPayment();renderFunds()}
+function isOverdue(b){return balance(b)>0&&!!b.due&&b.due<today()}
+let borrowerFilter='all';
+document.querySelectorAll('[data-filter]').forEach(btn=>btn.addEventListener('click',()=>{borrowerFilter=btn.dataset.filter;document.querySelectorAll('[data-filter]').forEach(x=>x.classList.toggle('active',x===btn));renderBorrowers()}));
+function renderBorrowers(){let q=($('search-borrowers').value||'').toLowerCase(),list=borrowers().filter(b=>b.name.toLowerCase().includes(q));if(borrowerFilter==='unsettled')list=list.filter(b=>balance(b)>0);if(borrowerFilter==='complete')list=list.filter(b=>balance(b)===0);const sortMode=$('borrower-sort').value||'due-asc';list.sort((a,b)=>{if(sortMode==='name-asc')return a.name.localeCompare(b.name,undefined,{sensitivity:'base'});if(sortMode==='name-desc')return b.name.localeCompare(a.name,undefined,{sensitivity:'base'});if(sortMode==='amount-desc')return b.principal-a.principal||a.name.localeCompare(b.name);if(sortMode==='amount-asc')return a.principal-b.principal||a.name.localeCompare(b.name);return (a.due||'9999-99-99').localeCompare(b.due||'9999-99-99')||a.name.localeCompare(b.name)});let overdueCount=borrowers().filter(isOverdue).length,completeCount=borrowers().filter(b=>balance(b)===0).length;$('borrower-count').textContent=borrowers().length+' Records · '+overdueCount+' Overdue · '+completeCount+' Paid';$('borrower-rows').innerHTML=list.map(b=>{let overdue=isOverdue(b),complete=balance(b)===0;return `<tr class="${overdue?'overdue-row':complete?'complete-row':''}"><td>${overdue?'📌 ':complete?'✓ ':''}<button class="linkname" data-history="${esc(b.id)}">${esc(b.name)}</button>${overdue?'<div style="font-size:10px;font-weight:800;color:#b42332;margin-top:4px">OVERDUE · PAYMENT PAST DUE</div>':complete?'<div style="font-size:10px;font-weight:800;color:#176b46;margin-top:4px">PAYMENT COMPLETE</div>':''}</td><td>${dateFmt(b.date)}</td><td>${dateFmt(b.due)}${overdue?'<div style="font-size:10px;color:#b42332;font-weight:700">Past due</div>':''}</td><td>${money(b.principal)}</td><td><b>${money(balance(b))}</b></td><td><span class="pill ${complete?'paid':''}">${complete?'COMPLETE':overdue?'OVERDUE':'UNSETTLED'}</span></td><td><button class="btn danger" data-remove="${esc(b.id)}" title="Remove borrower">🗑</button></td></tr>`}).join('');$('borrower-empty').hidden=list.length>0;if(!list.length)$('borrower-empty').textContent='No borrowers found in this filter.';document.querySelectorAll('[data-history]').forEach(x=>x.addEventListener('click',()=>history(x.dataset.history)));document.querySelectorAll('[data-remove]').forEach(x=>x.addEventListener('click',()=>removeBorrower(x.dataset.remove)))}
+$('search-borrowers').addEventListener('input',renderBorrowers);$('borrower-sort').addEventListener('change',renderBorrowers);
+function renderPayment(){let s=$('p-name'),old=s.value;s.innerHTML='<option value="">Select registered borrower</option>'+borrowers().filter(b=>balance(b)>0).map(b=>`<option value="${esc(b.id)}">${esc(b.name)}</option>`).join('');if(borrowers().some(b=>b.id===old&&balance(b)>0))s.value=old;showPayInfo()}
+function showPayInfo(){let b=borrowers().find(x=>x.id===$('p-name').value);$('p-info').innerHTML=b?`<div class="metric"><span>Original Loan</span><b>${money(b.principal)}</b></div><div class="metric"><span>Total with Interest</span><b>${money(b.total)}</b></div><div class="metric"><span>Already Paid</span><b class="green">${money(paid(b))}</b></div><div class="metric"><b>Remaining Balance</b><b class="${balance(b)===0?'green':''}">${money(balance(b))}</b></div>`:'<span class="muted">Select a borrower to view their current balance.</span>'}
+$('p-name').addEventListener('change',showPayInfo);
+function renderFunds(){let t=totals();$('f-start').value=data.starting||'';$('f-capital').textContent=money(data.starting);$('f-replenished').textContent=money(t.replenished);$('f-released').textContent=money(t.released);$('f-received').textContent=money(t.received);$('f-cash').textContent=money(t.cash);$('f-performance').innerHTML=t.interest>0?`<b class="green">Your company is PROFITABLE.</b><p>Interest collected: <b class="green">${money(t.interest)}</b></p>`:'<b>Your company is currently at BREAK-EVEN.</b><p class="muted">No interest income has been collected yet.</p>'}
+$('b-date').value=today();$('b-date').max=today();function preview(){let a=num($('b-amount').value);$('b-due').value=plusWeek($('b-date').value);$('b-interest').textContent=money(a*.2);$('b-total').textContent=money(a*1.2)}
+$('b-date').addEventListener('change',preview);$('b-amount').addEventListener('input',preview);$('b-reset').addEventListener('click',()=>setTimeout(()=>{resetPendingFiles();$('b-date').value=today();preview()},0));
+$('borrow-form').addEventListener('submit',async e=>{e.preventDefault();let name=$('b-name').value.trim(),address=$('b-address').value.trim(),date=$('b-date').value,principal=num($('b-amount').value);if(!name||!address||!date||principal<=0)return alert('Please complete all required fields.');if(date>today())return alert('Date borrowed cannot be in the future.');if(principal>totals().cash)return alert('Insufficient company funds. Available cash: '+money(totals().cash));let b={id:'B'+Date.now()+Math.random().toString(36).slice(2,6),name,address,date,due:plusWeek(date),principal,interest:principal*.2,total:principal*1.2,payments:[],agreementFiles:pendingAgreement.slice(),idFiles:pendingIds.slice()};borrowers().push(b);data.transactions.push({type:'Loan Released',name,amount:principal,date});save();render();$('borrow-form').reset();resetPendingFiles();$('b-date').value=today();preview();alert('Borrower successfully registered!');switchTab('borrowers')});
+$('pay-form').addEventListener('submit',e=>{e.preventDefault();let b=borrowers().find(x=>x.id===$('p-name').value),amount=num($('p-amount').value);if(!b)return alert('Please select a registered borrower.');if(amount<=0)return alert('Enter a valid payment amount.');if(amount>balance(b)+.000001)return alert('Payment exceeds the outstanding balance of '+money(balance(b))+'.');let date=today();b.payments.push({amount,date});data.transactions.push({type:'Payment',name:b.name,amount,date,borrowerId:b.id});save();render();$('p-amount').value='';$('p-name').value='';showPayInfo();alert('Payment successfully recorded! Borrower balance updated.')});
+$('fund-form').addEventListener('submit',e=>{e.preventDefault();let value=num($('f-start').value);if(value<totals().released-totals().received)return alert('Starting capital cannot be lower than the net amount already released.');data.starting=value;save();render();alert('Company starting capital updated.')});
+$('r-date').value=today();$('r-date').max=today();
+$('replenish-form').addEventListener('submit',e=>{e.preventDefault();let amount=num($('r-amount').value),date=$('r-date').value,notes=$('r-notes').value.trim();if(amount<=0)return alert('Enter a valid replenishment amount.');if(!date||date>today())return alert('Please enter a valid replenishment date.');data.transactions.push({type:'Replenishment',name:notes||'Company Funds',amount,date,notes});save();render();$('replenish-form').reset();$('r-date').value=today();alert('Company funds successfully replenished.')});
+function history(id){let b=borrowers().find(x=>x.id===id);if(!b)return;let root=$('modal-root');root.innerHTML=`<div class="modalback" id="backdrop"><div class="modal" role="dialog" aria-modal="true"><div class="row" style="align-items:flex-start;margin-bottom:15px"><div><h2 style="font-size:19px;margin:0">${esc(b.name)}</h2><p class="muted">Borrower Transaction History</p></div><button class="btn" id="closemodal">✕</button></div><div class="preview"><div class="muted">Borrower's Address</div><b>${esc(b.address)}</b></div><div class="metric"><span>Date Borrowed</span><b>${dateFmt(b.date)}</b></div><div class="metric"><span>Due Date</span><b class="${isOverdue(b)?'red':''}">${dateFmt(b.due)}${isOverdue(b)?' · OVERDUE':''}</b></div>${isOverdue(b)?'<div style="background:#fff0f0;color:#a51f2b;border:1px solid #f4c6ca;border-radius:9px;padding:10px;font-size:12px;font-weight:750;margin:9px 0">📌 This borrower has passed the due date and still has an unpaid balance.</div>':balance(b)===0?'<div style="background:#eaf8f0;color:#176b46;border:1px solid #bce8cf;border-radius:9px;padding:10px;font-size:12px;font-weight:750;margin:9px 0">✓ PAYMENT COMPLETE — This borrower has fully settled the loan.</div>':''}<div class="metric"><span>Original Amount</span><b>${money(b.principal)}</b></div><div class="metric"><span>20% Interest</span><b>${money(b.interest)}</b></div><div class="metric"><span>Total Amount to Settle</span><b>${money(b.total)}</b></div><div class="metric"><span>Total Payments</span><b class="green">${money(paid(b))}</b></div><div class="metric"><b>Remaining Balance</b><b>${money(balance(b))}</b></div><h3 style="font-size:14px;margin:18px 0 7px">Uploaded Documents</h3>${[['Signed Agreement Letter',b.agreementFiles||[]],["Borrower's ID",b.idFiles||[]]].map(([title,files])=>`<div style="margin:9px 0"><b style="font-size:12px">${title}</b>${files.length?files.map(f=>`<div class="fileitem"><span>📎 ${esc(f.name)} <small class="muted">(${(Number(f.size||0)/1024).toFixed(0)} KB)</small></span><a class="btn" style="text-decoration:none" href="${f.data}" download="${esc(f.name)}" target="_blank" rel="noopener">Open / Download</a></div>${String(f.type||'').startsWith('image/')?`<a href="${f.data}" target="_blank" rel="noopener" title="Open full-size image"><img src="${f.data}" alt="${esc(f.name)}" style="display:block;max-width:100%;max-height:190px;object-fit:contain;border:1px solid var(--line);border-radius:9px;margin:7px 0 12px;background:#f7f8fb"></a>`:`<div class="muted" style="font-size:11px;margin:5px 0 10px">PDF document attached · use Open / Download to view</div>`}`).join(''):'<div class="muted">No files uploaded.</div>'}</div>`).join('')}<h3 style="font-size:14px;margin:18px 0 7px">Transaction Records</h3><div class="historylist"><div class="metric"><div><b>Loan Released</b><div class="muted">${dateFmt(b.date)}</div></div><b>−${money(b.principal)}</b></div>${b.payments.map(p=>`<div class="metric"><div><b>Payment Received</b><div class="muted">${dateFmt(p.date)}</div></div><b class="green">+${money(p.amount)}</b></div>`).join('')}</div><p class="muted">All amounts are in Philippine pesos (PHP).</p></div></div>`;$('closemodal').addEventListener('click',()=>root.innerHTML='');$('backdrop').addEventListener('click',e=>{if(e.target.id==='backdrop')root.innerHTML=''})}
+function removeBorrower(id){let b=borrowers().find(x=>x.id===id);if(!b)return;if(!confirm('Remove '+b.name+' from the borrower list? This deletes their individual payment history. Previously recorded company cash transactions will not be reversed.'))return;data.borrowers=data.borrowers.filter(x=>x.id!==id);save();render()}
+
+function downloadFile(filename,content,type){
+ const blob=new Blob([content],{type}),url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=filename;document.body.appendChild(a);a.click();a.remove();URL.revokeObjectURL(url);
+}
+function stamp(){return new Date().toISOString().slice(0,10)}
+$('export-all').addEventListener('click',()=>{
+ const backup={app:'Loan Manager',formatVersion:1,exportedAt:new Date().toISOString(),data};
+ downloadFile('loan-manager-backup-'+stamp()+'.json',JSON.stringify(backup,null,2),'application/json');
+});
+$('export-excel').addEventListener('click',()=>{
+ const xmlEsc=v=>String(v??'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&apos;');
+ const cell=(v,type)=>`<Cell><Data ss:Type="${type|| (typeof v==='number'?'Number':'String')}">${xmlEsc(v)}</Data></Cell>`;
+ const row=values=>'<Row>'+values.map(v=>Array.isArray(v)?cell(v[0],v[1]):cell(v)).join('')+'</Row>';
+ const sheet=(name,headers,rows)=>`<Worksheet ss:Name="${xmlEsc(name)}"><Table>${row(headers)}${rows.map(row).join('')}</Table></Worksheet>`;
+ const borrowerRows=borrowers().map(b=>[
+  b.name,b.address,b.date,b.due,b.principal,b.interest,b.total,paid(b),balance(b),
+  balance(b)===0?'Complete':isOverdue(b)?'Overdue':'Unsettled',
+  (b.agreementFiles||[]).map(f=>f.name).join('; '),(b.idFiles||[]).map(f=>f.name).join('; ')
+ ]);
+ const paymentRows=borrowers().flatMap(b=>b.payments.map(p=>[b.name,p.date,p.amount]));
+ const transactionRows=data.transactions.map(t=>[t.date,t.type,t.name,t.amount]);
+ const fundRows=[['Starting Capital',data.starting],['Total Replenishments',totals().replenished],['Total Money Released',totals().released],['Total Payments Received',totals().received],['Remaining Funds',totals().cash],['Outstanding Loans',totals().outstanding],['Interest Collected',totals().interest]];
+ const workbook=`<?xml version="1.0"?>
+ <?mso-application progid="Excel.Sheet"?>
+ <Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet" xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+ <Styles><Style ss:ID="Header"><Font ss:Bold="1" ss:Color="#FFFFFF"/><Interior ss:Color="#3157D5" ss:Pattern="Solid"/></Style></Styles>
+ ${sheet('Borrowers',['Full Name','Address','Date Borrowed','Due Date','Amount Borrowed (PHP)','Interest (PHP)','Total to Settle (PHP)','Total Paid (PHP)','Remaining Balance (PHP)','Payment Status','Agreement Files','Borrower ID Files'],borrowerRows)}
+ ${sheet('Payments',['Borrower Name','Payment Date','Amount Paid (PHP)'],paymentRows)}
+ ${sheet('Transaction History',['Date','Transaction Type','Borrower Name','Amount (PHP)'],transactionRows)}
+ ${sheet('Company Funds',['Metric','Amount (PHP)'],fundRows.map(x=>[x[0],[x[1],'Number']]))}
+ </Workbook>`;
+ downloadFile('loan-manager-data-'+stamp()+'.xls',workbook,'application/vnd.ms-excel;charset=utf-8');
+});
+$('export-menu-trigger').addEventListener('click',e=>{e.stopPropagation();const menu=$('export-menu'),open=menu.hidden;menu.hidden=!open;$('export-menu-trigger').setAttribute('aria-expanded',String(open))});
+ document.addEventListener('click',e=>{if(!e.target.closest('.export-menu-wrap')){$('export-menu').hidden=true;$('export-menu-trigger').setAttribute('aria-expanded','false')}});
+ ['export-all','export-excel','export-history'].forEach(id=>$(id).addEventListener('click',()=>{$('export-menu').hidden=true;$('export-menu-trigger').setAttribute('aria-expanded','false')}));
+ $('import-trigger').addEventListener('click',()=>$('import-file').click());
+$('import-file').addEventListener('change',async e=>{
+ const file=e.target.files&&e.target.files[0];if(!file)return;
+ try{
+  const parsed=JSON.parse(await file.text()),incoming=parsed.data||parsed;
+  if(!incoming||!Array.isArray(incoming.borrowers)||!Array.isArray(incoming.transactions)||!Number.isFinite(Number(incoming.starting))||Number(incoming.starting)<0)throw new Error('Invalid backup structure');
+  const valid=incoming.borrowers.every(b=>b&&typeof b.id==='string'&&typeof b.name==='string'&&Number.isFinite(Number(b.principal))&&Number.isFinite(Number(b.total))&&Array.isArray(b.payments));
+  if(!valid)throw new Error('Borrower records are incomplete');
+  if(!confirm('Import this backup and replace the current website data? Export your current data first if you want to keep it.'))return;
+  data={starting:Number(incoming.starting),borrowers:incoming.borrowers,transactions:incoming.transactions};
+  save();render();alert('Backup imported successfully.');
+ }catch(err){alert('Could not import this file. Please choose a valid Loan Manager JSON backup.');}
+ finally{e.target.value='';}
+});
+$('export-history').addEventListener('click',()=>{
+ const rows=[['Date','Transaction Type','Borrower Name','Amount (PHP)'],...data.transactions.map(x=>[x.date,x.type,x.name,x.amount])];
+ const csv=rows.map(row=>row.map(v=>'"'+String(v??'').replace(/"/g,'""')+'"').join(',')).join('\r\n');
+ downloadFile('loan-manager-transaction-history-'+stamp()+'.csv','\uFEFF'+csv,'text/csv;charset=utf-8');
+});
+function resetAll(){
+ if(!confirm('RESET ALL DATA? This permanently clears starting capital, all borrowers, loans, payments, and transaction history in this browser. Export a backup first if needed.'))return;
+ data=fresh();save();render();$('borrow-form').reset();resetPendingFiles();$('pay-form').reset();$('b-date').value=today();preview();showPayInfo();alert('All website data has been reset.');
+}
+$('reset-all').addEventListener('click',resetAll);$('reset-dashboard').addEventListener('click',resetAll);
+$('reset-register').addEventListener('click',()=>{$('borrow-form').reset();resetPendingFiles();$('b-date').value=today();preview()});
+$('reset-borrowers').addEventListener('click',()=>{
+ if(!confirm('Clear all borrower records and their individual loan/payment histories? Company starting capital will remain unchanged.'))return;
+ const ids=new Set(borrowers().map(b=>b.id));data.borrowers=[];data.transactions=data.transactions.filter(x=>!ids.has(x.borrowerId)&&x.type!=='Loan Released'&&x.type!=='Payment');save();render();
+});
+$('reset-payment-form').addEventListener('click',()=>{$('pay-form').reset();showPayInfo()});
+$('reset-payments').addEventListener('click',()=>{
+ if(!confirm('Clear all recorded payments? Each borrower balance will return to the original total amount due, and payment history will be removed.'))return;
+ borrowers().forEach(b=>b.payments=[]);data.transactions=data.transactions.filter(x=>x.type!=='Payment');save();render();
+});
+$('reset-funds').addEventListener('click',()=>{
+ if(!confirm('Reset starting capital to ₱0? Borrower and payment records will remain.'))return;
+ data.starting=0;save();render();
+});
+
+
+function openAnalytics(){
+ const root=$('modal-root'),t=totals(),months=[];
+ const now=new Date();
+ for(let i=5;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth()-i,1),key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0');months.push({key,label:d.toLocaleDateString('en-PH',{month:'short'}),income:0,expenses:0});}
+ data.transactions.forEach(x=>{const m=months.find(v=>v.key===String(x.date||'').slice(0,7));if(!m)return;if(x.type==='Payment')m.income+=num(x.amount);else if(x.type==='Loan Released')m.expenses+=num(x.amount);});
+ const max=Math.max(1,...months.flatMap(m=>[m.income,m.expenses]));
+ const overdue=borrowers().filter(isOverdue).reduce((s,b)=>s+balance(b),0);
+ const collectionRate=borrowers().reduce((s,b)=>s+b.total,0)>0?borrowers().reduce((s,b)=>s+paid(b),0)/borrowers().reduce((s,b)=>s+b.total,0)*100:0;
+ const chart=months.map(m=>`<div class="chart-bar-col"><div style="display:flex;align-items:flex-end;gap:3px;height:100%;width:100%;justify-content:center"><div class="chart-bar" title="Income ${money(m.income)}" style="height:${Math.max(2,m.income/max*100)}%;background:#16845b"></div><div class="chart-bar" title="Expenses ${money(m.expenses)}" style="height:${Math.max(2,m.expenses/max*100)}%;background:#3157d5"></div></div><span class="chart-bar-label">${m.label}</span></div>`).join('');
+ root.innerHTML=`<div class="modalback" id="analytics-backdrop"><div class="modal analytics-modal" role="dialog" aria-modal="true" aria-labelledby="analytics-title"><div class="row" style="margin-bottom:8px"><div><h2 id="analytics-title" style="font-size:19px;margin:0">Advanced Dashboard Analytics</h2><p class="muted">Live summary from your saved loan records</p></div><button class="btn" id="analytics-close" type="button">✕</button></div>
+ <div class="analytics-grid">
+ <div class="analytics-tile"><span>Total Principal Collected</span><b>${money(Math.max(0,t.released-t.principal))}</b></div>
+ <div class="analytics-tile"><span>Total Interest Collected</span><b class="green">${money(t.interest)}</b></div>
+ <div class="analytics-tile"><span>Overdue Loan Amounts</span><b class="red">${money(overdue)}</b></div>
+ <div class="analytics-tile"><span>Collection Rate</span><b>${collectionRate.toFixed(1)}%</b></div>
+ </div>
+ <div class="chart-wrap"><div class="row"><b style="font-size:13px">Monthly Income &amp; Expenses</b><span class="muted">Last 6 months</span></div><div class="chart-bars">${chart}</div><div class="row" style="justify-content:center;gap:16px;margin-top:10px"><span class="muted"><i style="display:inline-block;width:9px;height:9px;background:#16845b;border-radius:2px"></i> Income</span><span class="muted"><i style="display:inline-block;width:9px;height:9px;background:#3157d5;border-radius:2px"></i> Expenses</span></div></div>
+ <div class="chart-wrap"><b style="font-size:13px">Monthly Lending Performance</b>${months.map(m=>`<div class="metric"><span>${m.label} · Loans released</span><b>${money(m.expenses)}</b></div>`).join('')}</div>
+ </div></div>`;
+ $('analytics-close').addEventListener('click',()=>root.innerHTML='');
+ $('analytics-backdrop').addEventListener('click',e=>{if(e.target.id==='analytics-backdrop')root.innerHTML=''});
+}
+function openSchedule(){
+ const root=$('modal-root');
+ root.innerHTML=`<div class="modalback" id="schedule-backdrop"><div class="modal analytics-modal" role="dialog" aria-modal="true" aria-labelledby="schedule-title"><div class="row"><div><h2 id="schedule-title" style="font-size:19px;margin:0">Payment Schedule</h2><p class="muted">All installment due dates are scheduled within 7 days</p></div><button class="btn" id="schedule-close" type="button">✕</button></div>
+ <div class="schedule-controls"><div class="fieldgroup"><label for="schedule-frequency">Schedule Period</label><input class="field" id="schedule-frequency" value="One week maximum" readonly></div><div class="fieldgroup"><label for="schedule-count">Installments per loan (within 7 days)</label><select class="field" id="schedule-count"><option>1</option><option>2</option><option selected>4</option><option>5</option><option>6</option><option>7</option></select></div></div>
+ <div id="schedule-results" class="schedule-list"></div></div></div>`;
+ function renderSchedule(){
+  const count=Number($('schedule-count').value),active=borrowers().filter(b=>balance(b)>0);
+  $('schedule-results').innerHTML=active.length?active.map(b=>{
+   let remaining=balance(b),total=b.total,paidAmount=paid(b),start=new Date((b.date||today())+'T00:00:00'),each=total/count,rows='';
+   for(let i=0;i<count;i++){
+    let due=new Date(start);due.setDate(due.getDate()+Math.round(7*(i+1)/count));
+    let date=due.getFullYear()+'-'+String(due.getMonth()+1).padStart(2,'0')+'-'+String(due.getDate()).padStart(2,'0');
+    let allocated=Math.min(each,Math.max(0,paidAmount-i*each)),installmentLeft=Math.max(0,each-allocated);
+    let balanceAfter=Math.max(0,total-Math.min(total,(i+1)*each)-Math.max(0,paidAmount-(i+1)*each));
+    let status=installmentLeft<=0?'PAID':date<today()?'MISSED':'UPCOMING';
+    rows+=`<div class="metric"><div><b>${dateFmt(date)}</b><div class="muted">${status} · Due ${money(each)} · Remaining installment ${money(installmentLeft)}</div></div><b>${money(balanceAfter)}</b></div>`;
+   }
+   return `<div class="schedule-row"><div class="row"><b>${esc(b.name)}</b><span class="pill">${money(remaining)} balance</span></div><div class="muted" style="margin:5px 0">Remaining balance after each installment is shown at right.</div>${rows}</div>`;
+  }).join(''):'<div class="empty">No active loans to schedule.</div>';
+ }
+ $('schedule-count').addEventListener('change',renderSchedule);
+ $('schedule-close').addEventListener('click',()=>root.innerHTML='');
+ $('schedule-backdrop').addEventListener('click',e=>{if(e.target.id==='schedule-backdrop')root.innerHTML=''});
+ renderSchedule();
+}
+$('analytics-view-more').addEventListener('click',openAnalytics);
+$('open-schedule').addEventListener('click',openSchedule);
+
+function openCalculator(){
+ const root=$('modal-root');
+ root.innerHTML=`<div class="modalback" id="calc-backdrop"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="calc-title"><div class="row" style="align-items:flex-start;margin-bottom:17px"><div><h2 id="calc-title" style="font-size:20px;margin:0">🧮 Loan Calculator</h2><p class="muted">20% flat interest computation</p></div><button class="btn" id="calc-close" type="button">✕</button></div>
+ <div class="fieldgroup"><label for="calc-amount">Amount to Borrow (₱)</label><input class="field" id="calc-amount" type="number" min="0" step="1" placeholder="Enter amount to borrow"></div>
+ <div class="preview" style="margin-top:15px"><b>Computation</b><div class="metric"><span>Amount to borrow</span><b id="calc-principal">₱0</b></div><div class="metric"><span>20% interest</span><b id="calc-interest">₱0</b></div><div class="metric"><span>Amount to settle</span><b id="calc-total" style="font-size:20px;color:var(--accent)">₱0</b></div></div>
+ <h3 style="font-size:14px;margin:17px 0 8px">Equation and Solution</h3><div id="calc-equation" class="preview" style="font-size:13px;line-height:1.8">Amount to settle = Amount borrowed + (Amount borrowed × 20%)<br>Enter an amount above to see the solution.</div>
+ <h3 style="font-size:14px;margin:16px 0 8px">Breakdown of Computation</h3><div id="calc-breakdown" class="muted" style="font-size:12px;line-height:1.8">1. Enter the amount to borrow.<br>2. Calculate 20% interest.<br>3. Add the interest to the borrowed amount.</div>
+ <div class="preview" style="margin-top:15px"><div class="muted" style="font-size:12px">AMOUNT TO SETTLE</div><div id="calc-final" style="font-size:27px;font-weight:800;color:var(--green)">₱0</div></div>
+ </div></div>`;
+ const amount=$('calc-amount');
+ function update(){let a=Math.max(0,num(amount.value)),i=a*.2,total=a+i;$('calc-principal').textContent=money(a);$('calc-interest').textContent=money(i);$('calc-total').textContent=money(total);$('calc-final').textContent=money(total);$('calc-equation').innerHTML=`Amount to settle = Amount borrowed + (Amount borrowed × 20%)<br>${money(total)} = ${money(a)} + (${money(a)} × 0.20)<br>${money(total)} = ${money(a)} + ${money(i)}`;$('calc-breakdown').innerHTML=`1. Amount borrowed: <b>${money(a)}</b><br>2. Interest rate: <b>20%</b><br>3. Interest: ${money(a)} × 20% = <b>${money(i)}</b><br>4. Total: ${money(a)} + ${money(i)} = <b>${money(total)}</b>`}
+ amount.addEventListener('input',update);
+ $('calc-close').addEventListener('click',()=>root.innerHTML='');
+ $('calc-backdrop').addEventListener('click',e=>{if(e.target.id==='calc-backdrop')root.innerHTML=''});
+ update();amount.focus();
+}
+$('open-calculator').addEventListener('click',openCalculator);
+document.querySelector('[data-tab="calculator"]').addEventListener('click',openCalculator);
+function openAllHistory(){
+ const root=$('modal-root');
+ const rows=data.transactions.slice().reverse();
+ root.innerHTML=`<div class="modalback" id="history-backdrop"><div class="modal" role="dialog" aria-modal="true" style="width:min(720px,100%);aspect-ratio:auto"><div class="row" style="align-items:flex-start;margin-bottom:14px"><div><h2 style="font-size:20px;margin:0">All Transaction History</h2><p class="muted">${rows.length} recorded transactions · newest first</p></div><button class="btn" id="history-close">✕</button></div><div class="row" style="justify-content:flex-end;margin-bottom:12px"><button class="btn primary" id="history-export">Export History (CSV)</button></div><div class="historylist" style="max-height:60vh">${rows.length?rows.map(x=>`<div class="metric"><div><b>${esc(x.name||'—')}</b><div class="muted">${esc(x.type)} · ${dateFmt(x.date)}${x.notes?' · '+esc(x.notes):''}</div></div><b class="${x.type==='Payment'||x.type==='Replenishment'?'green':''}">${x.type==='Payment'||x.type==='Replenishment'?'+':'−'}${money(x.amount)}</b></div>`).join(''):'<div class="empty">No transaction history yet.</div>'}</div></div></div>`;
+ $('history-close').addEventListener('click',()=>root.innerHTML='');
+ $('history-backdrop').addEventListener('click',e=>{if(e.target.id==='history-backdrop')root.innerHTML=''});
+ $('history-export').addEventListener('click',()=> $('export-history').click());
+}
+$('see-all-history').addEventListener('click',openAllHistory);
+render();preview();
+})();
+</script>
+</body>
+</html>
